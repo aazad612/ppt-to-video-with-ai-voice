@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Upload PowerPoint / Slides</h2>
+  <p>Upload a PPTX file and we'll process it into a narrated video using your speaker notes and an AI voice.</p>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <div class="field">
+      <label for="file">PowerPoint file (.pptx)</label>
+      <input type="file" id="file" name="file" accept=".ppt,.pptx" required>
+    </div>
+    <div class="field">
+      <label for="email">Notification email (optional)</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com">
+    </div>
+    <button type="submit">Submit Job</button>
+  </form>
+{% endblock %}

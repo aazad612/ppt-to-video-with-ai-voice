@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Job Submitted</h2>
+  <p>Your PPT-to-video job has been created.</p>
+  <ul>
+    <li><strong>Job ID:</strong> {{ job_id }}</li>
+    <li><strong>Email:</strong> {{ email or "not provided" }}</li>
+    <li><strong>File:</strong> {{ filename }}</li>
+  </ul>
+
+  <p>You can query the job status via the API:</p>
+  <pre style="background:#0b1020;padding:1rem;border-radius:8px;">
+GET /api/jobs/{{ job_id }}
+  </pre>
+
+  <p><a href="/">Back to upload</a></p>
+{% endblock %}
